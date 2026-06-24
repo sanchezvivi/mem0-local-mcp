@@ -18,6 +18,28 @@ A fully local, self-hosted [mem0](https://github.com/mem0ai/mem0) memory server 
 
 Memories are scoped by any of `user_id` / `agent_id` / `run_id`.
 
+## Instructions for your agent
+
+Copy the block below and paste it to your coding agent (Claude Code, Cursor, …) — it will install and verify everything for you:
+
+```text
+Set up the mem0-local-mcp memory server on this machine for me:
+
+1. Ensure a local Qdrant is running on port 6333: run `curl -s http://localhost:6333/`.
+   If it is not running, start it with Docker:
+   docker run -d --name qdrant --restart always -p 6333:6333 -v ~/.qdrant_storage:/qdrant/storage qdrant/qdrant
+   If Docker is unavailable, download the Qdrant binary for my OS from
+   https://github.com/qdrant/qdrant/releases and run it.
+2. Ensure `uv` is installed (`which uv`); if not, install it from https://docs.astral.sh/uv/.
+3. Register the MCP server at user scope:
+   claude mcp add mem0 --scope user -- uvx --from git+https://github.com/sanchezvivi/mem0-local-mcp.git mem0-local-mcp
+4. Verify with `claude mcp list` that `mem0` shows Connected. The first run downloads the
+   embedding model (~130 MB), so allow up to a minute.
+5. Reads and infer=False writes need no API key. Only if I want infer=True (LLM) extraction,
+   confirm ANTHROPIC_API_KEY (or GOOGLE_API_KEY with MEM0_LLM_PROVIDER=gemini) is set in my
+   environment before launching the client. Then tell me it is ready.
+```
+
 ## Prerequisites
 
 **1. A running Qdrant** (pick one):
