@@ -2,7 +2,7 @@
 
 A fully local, self-hosted [mem0](https://github.com/mem0ai/mem0) memory server for [MCP](https://modelcontextprotocol.io) clients (Claude Code, Claude Desktop, Cursor, …).
 
-- **Local embeddings** via [fastembed](https://github.com/qdrant/fastembed) (ONNX, no PyTorch, no GPU) — `BAAI/bge-small-en-v1.5`, 384-dim. No Ollama, no OpenAI.
+- **Local embeddings** via [fastembed](https://github.com/qdrant/fastembed) (ONNX, no PyTorch, no GPU) — `BAAI/bge-small-en-v1.5`, 384-dim. Can be used with different LLM via API key.
 - **Local vector store** via [Qdrant](https://qdrant.tech) on `localhost`.
 - **Switchable extraction LLM** — Anthropic Claude (default) or Google Gemini, chosen by one env var.
 - **No API key needed for normal use.** Reads and verbatim writes (`infer=False`) run entirely on your machine. A provider key is used only when you opt into LLM fact-extraction (`infer=True`).
